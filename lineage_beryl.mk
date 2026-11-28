@@ -23,6 +23,5 @@ PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="missi-user 16 BP2A.250605.031.A3 OS3.0.1.0.WOQMIXM release-keys" \
-    BuildFingerprint=Redmi/beryl/beryl:16/BP2A.250605.031.A3/OS3.0.1.0.WOQMIXM:user/release-keys
-
+    BuildDesc="missi-user 16 BP2A.250605.031.A3 OS3.0.301.0.WOQMIXM release-keys" \
+    BuildFingerprint=Redmi/beryl/beryl:16/BP2A.250605.031.A3/OS3.0.301.0.WOQMIXM:user/release-keys
