@@ -294,6 +294,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     wpa_supplicant \
+    wpa_supplicant.conf \
     hostapd \
     libwifi-hal-wrapper:64 \
     wlan_assistant
