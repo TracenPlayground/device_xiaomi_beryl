@@ -197,6 +197,7 @@ BOARD_VNDK_VERSION := current
 
 # SEPolicy
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
+-include device/mediatek/clobridge/sepolicy/qcom_compat.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
