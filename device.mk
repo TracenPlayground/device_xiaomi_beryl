@@ -61,7 +61,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Compressed Virtual A/B
-ifneq ($(WITH_GMS),true)
+ifeq ($(TARGET_DISABLES_GMS),true)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 TARGET_RO_FILE_SYSTEM_TYPE := ext4
 else
@@ -190,13 +190,15 @@ PRODUCT_PACKAGES += \
     IFAAService
 
 # IMS
-$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
-$(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
 PRODUCT_PACKAGES += \
+    telephony-common-stub \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
+    telephony-common-stub \
     xiaomi-telephony-stub
+
+$(call inherit-product, hardware/mediatek/frameworks/mediatek-frameworks.mk)
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
@@ -423,7 +425,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/xiaomi \
     hardware/google/interfaces \
     hardware/google/pixel/pixelstats \
-    hardware/google/pixel/power-libperfmgr
+    hardware/google/pixel/power-libperfmgr \
+    hardware/google/pixel/usb
 
 # Shipping API Level
 PRODUCT_SHIPPING_API_LEVEL := 36

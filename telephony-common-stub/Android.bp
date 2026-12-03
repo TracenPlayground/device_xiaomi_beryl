@@ -1,0 +1,7 @@
+java_library {
+    name: "telephony-common-stub",
+    installable: true,
+    srcs: [
+        "src/**/*.java",
+    ],
+}
