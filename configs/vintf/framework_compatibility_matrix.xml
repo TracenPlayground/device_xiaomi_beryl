@@ -28,4 +28,11 @@
         <instance>default</instance>
     </interface>
 </hal>
+<hal format="aidl" optional="true">
+    <name>vendor.qti.hardware.wifi.supplicant</name>
+    <interface>
+        <name>ISupplicantVendor</name>
+        <instance>default</instance>
+    </interface>
+</hal>
 </compatibility-matrix>
