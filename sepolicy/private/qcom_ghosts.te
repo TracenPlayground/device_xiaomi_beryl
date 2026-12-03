@@ -1,0 +1,6 @@
+# Silence AOSPA QCOM framework probes for properties and services absent on MT6855.
+dontaudit system_server vendor_default_prop:file { getattr open read map };
+dontaudit cameraserver vendor_default_prop:file { getattr open read map };
+
+type ghost_vendor_service, service_manager_type;
+dontaudit domain ghost_vendor_service:service_manager find;

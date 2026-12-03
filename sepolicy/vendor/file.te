@@ -18,3 +18,7 @@ type miev_dev, dev_type, mlstrustedobject;
 
 # Power
 type proc_touchpanel, fs_type, proc_type;
+
+# QCOM sysfs types referenced by vendor/aospa hal_lineage_health_default.te.
+type vendor_sysfs_battery_supply, sysfs_type, fs_type;
+type vendor_sysfs_usb_supply, sysfs_type, fs_type;

@@ -7,3 +7,6 @@ vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default                    u:object
 
 # TouchFeature
 vendor.xiaomi.hw.touchfeature.ITouchFeature/default                     u:object_r:hal_touchfeature_xiaomi_service:s0
+
+# Wi-Fi (AOSPA QTI-patched wpa_supplicant)
+vendor.qti.hardware.wifi.supplicant.ISupplicantVendor/default           u:object_r:hal_wifi_supplicant_service:s0
