@@ -53,16 +53,13 @@ BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
-# Kernel
-# Kill lineage kernel build task while preserving kernel
+# Prebuilt GKI kernel; setting TARGET_PREBUILT_KERNEL skips QCOM kernel and dtbo tasks.
 TARGET_NO_KERNEL_OVERRIDE := true
+TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/Image.lz4
+TARGET_KERNEL_SOURCE := $(KERNEL_PATH)/kernel-headers
 
-# Workaround to make lineage's soong generator work
-TARGET_KERNEL_SOURCE := device/xiaomi/beryl-kernel/kernel-headers
-
-LOCAL_KERNEL := $(KERNEL_PATH)/Image.lz4
 PRODUCT_COPY_FILES += \
-    $(LOCAL_KERNEL):kernel
+    $(TARGET_PREBUILT_KERNEL):kernel
 
 # DTB
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
@@ -127,7 +124,6 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
 BOARD_PRODUCTIMAGE_MINIMAL_PARTITION_RESERVED_SIZE := false
--include vendor/lineage/config/BoardConfigReservedSize.mk
 
 TARGET_COPY_OUT_ODM := vendor/odm
 TARGET_COPY_OUT_ODM_DLKM := odm_dlkm
@@ -189,7 +185,7 @@ VENDOR_SECURITY_PATCH := 2026-02-01
 # VINTF
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
     hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml
@@ -207,6 +203,9 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
 ODM_MANIFEST_SKUS += o17gl o17pgl
 ODM_MANIFEST_O17GL_FILES := $(DEVICE_PATH)/configs/vintf/sku/manifest_o17gl.xml
 ODM_MANIFEST_O17PGL_FILES := $(DEVICE_PATH)/configs/vintf/sku/manifest_o17pgl.xml
+
+# Gestures (vendor.aospa.power-service)
+TARGET_TAP_TO_WAKE_NODE := "/proc/tp_gesture"
 
 # Vibrator
 $(call soong_config_set_bool,mediatek_vibrator,supports_effects,true)
