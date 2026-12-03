@@ -88,6 +88,9 @@
 # Keymint
 /(vendor|system/vendor)/bin/hw/android.hardware.security.keymint@1.0-service.mitee                     u:object_r:hal_keymint_default_exec:s0
 
+# Light
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.lineage                               u:object_r:hal_light_default_exec:s0
+
 # Media
 /vendor/bin/mt6855/v3avpud-64b\.mt6855    u:object_r:vpud_native_exec:s0
 
@@ -96,6 +99,7 @@
 
 # Power
 /(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr u:object_r:hal_power_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.lineage-libperfmgr u:object_r:hal_power_default_exec:s0
 
 # Sensor
 /vendor/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal                                     u:object_r:hal_sensors_default_exec:s0

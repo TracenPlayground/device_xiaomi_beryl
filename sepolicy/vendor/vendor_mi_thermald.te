@@ -20,6 +20,7 @@ allow vendor_mi_thermald sysfs_batteryinfo:file rw_file_perms;
 allow vendor_mi_thermald sysfs_devices_system_cpu:file rw_file_perms;
 allow vendor_mi_thermald sysfs_leds:file rw_file_perms;
 allow vendor_mi_thermald sysfs_therm:file rw_file_perms;
+allow vendor_mi_thermald sysfs_ged:file rw_file_perms;
 
 allow vendor_mi_thermald thermal_core_data_file:dir rw_dir_perms;
 allow vendor_mi_thermald thermal_core_data_file:file create_file_perms;

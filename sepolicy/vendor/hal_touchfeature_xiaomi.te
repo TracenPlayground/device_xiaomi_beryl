@@ -6,6 +6,7 @@ init_daemon_domain(hal_touchfeature_xiaomi_default)
 hal_server_domain(hal_touchfeature_xiaomi_default, hal_touchfeature_xiaomi)
 
 add_service(hal_touchfeature_xiaomi_default, hal_touchfeature_xiaomi_service)
+allow hal_touchfeature_xiaomi_default fwk_sensor_service:service_manager find;
 
 binder_use(hal_touchfeature_xiaomi_default)
 binder_call(hal_touchfeature_xiaomi_default, hal_touchfeature_xiaomi_client)
