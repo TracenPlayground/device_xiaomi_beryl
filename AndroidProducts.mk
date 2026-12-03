@@ -5,4 +5,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_beryl.mk
+    $(LOCAL_DIR)/aospa_beryl.mk
+
+COMMON_LUNCH_CHOICES := \
+    aospa_beryl-userdebug \
+    aospa_beryl-user
