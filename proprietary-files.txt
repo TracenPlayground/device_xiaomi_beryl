@@ -2869,14 +2869,6 @@ vendor/mitee/ta/e97c270e-a5c4-4c58-bcd3384a2fa2539e.ta
 
 # Thermal
 vendor/bin/mi_thermald
-vendor/etc/thermal-camera.conf
-vendor/etc/thermal-chg-only.conf
-vendor/etc/thermal-map.conf
-vendor/etc/thermal-mgame.conf
-vendor/etc/thermal-normal.conf
-vendor/etc/thermal-tgame.conf
-vendor/etc/thermal-video.conf
-vendor/etc/thermal-videochat.conf
 vendor/etc/thermal/disable_skin_control.conf
 vendor/etc/thermal/disable_thermal.conf
 vendor/etc/thermal/disable_thermal_temp.conf
@@ -2884,7 +2876,6 @@ vendor/etc/thermal/disable_throttling.conf
 vendor/etc/thermal/thermal.conf
 vendor/etc/thermal/thermal_policy_02.conf
 vendor/etc/thermal/thermal_policy_08.conf
-vendor/etc/thermald-devices.conf
 
 # Touch
 vendor/bin/hw/vendor.xiaomi.hw.touchfeature-service
