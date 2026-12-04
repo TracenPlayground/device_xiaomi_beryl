@@ -50,4 +50,7 @@
 
     <!-- Pulse duration fade-in delay (reduce from 130ms to 50ms for faster wake) -->
     <integer name="doze_pulse_duration_in">50</integer>
+
+    <!-- Cap Ambient Display (doze) max refresh rate to 30Hz (60Hz / 2) -->
+    <integer name="config_keyguardMaxRefreshRate">30</integer>
 </resources>
