@@ -338,6 +338,8 @@ ro.surface_flinger.use_color_management=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
 ro.surface_flinger.set_touch_timer_ms=1100
 ro.surface_flinger.set_idle_timer_ms=1100
+ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
+ro.surface_flinger.max_frame_buffer_acquired_buffers=6
 
 # Display & HWC Backlight
 ro.vendor.mtk_backlight_hwc_support=1
