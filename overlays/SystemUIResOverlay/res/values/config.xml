@@ -53,4 +53,7 @@
 
     <!-- Cap Ambient Display (doze) max refresh rate to 30Hz (60Hz / 2) -->
     <integer name="config_keyguardMaxRefreshRate">30</integer>
+
+    <!-- Cap screen recorder frame rate to 60fps to avoid saturating encoder at 120Hz -->
+    <integer name="config_screenRecorderMaxFramerate">60</integer>
 </resources>
